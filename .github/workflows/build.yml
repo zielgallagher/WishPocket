@@ -10,6 +10,6 @@ jobs:
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.7' }
-      - run: gradle assembleDebug
+      - run: gradle assembleRelease && cp app/build/outputs/apk/release/app-release.apk WishPocket.apk
       - uses: actions/upload-artifact@v4
-        with: { name: WishPocket-APK, path: app/build/outputs/apk/debug/app-debug.apk }
+        with: { name: WishPocket-APK, path: WishPocket.apk }
